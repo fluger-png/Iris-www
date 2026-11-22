@@ -25,9 +25,9 @@
 
 {%- style -%}
   .v2-product-main-{{ section.id }} {
-    --v2-product-gold: #c9a84c;
-    --v2-product-gold-dim: #7a6330;
-    --v2-product-border: rgba(201, 168, 76, 0.16);
+    --v2-product-gold: #C5A959;
+    --v2-product-gold-dim: #C5A959;
+    --v2-product-border: rgba(197, 169, 89, 0.16);
     --v2-product-text: #ede8df;
     --v2-product-text-mid: #a89f90;
     --v2-product-text-soft: rgba(237, 232, 223, 0.62);
@@ -176,7 +176,7 @@
     padding: 1.7rem 3.2rem;
     border: 1px solid var(--v2-product-border);
     color: var(--v2-product-gold);
-    background: rgba(201, 168, 76, 0.04);
+    background: rgba(197, 169, 89, 0.04);
     text-transform: uppercase;
     letter-spacing: 0.24rem;
     font-size: 1.46rem;
@@ -187,8 +187,8 @@
   }
 
   .v2-product-main__gallery-button-{{ section.id }}:hover {
-    background: rgba(201, 168, 76, 0.08);
-    border-color: rgba(201, 168, 76, 0.42);
+    background: rgba(197, 169, 89, 0.08);
+    border-color: rgba(197, 169, 89, 0.42);
   }
 
   .v2-product-main__eyebrow-{{ section.id }} {
@@ -250,7 +250,7 @@
     padding: 2.7rem 3rem;
     border: 1px solid var(--v2-product-border);
     border-left: 3px solid var(--v2-product-gold);
-    background: rgba(201, 168, 76, 0.02);
+    background: rgba(197, 169, 89, 0.02);
   }
 
   .v2-product-main__callout-title-{{ section.id }} {
@@ -304,7 +304,7 @@
     top: 0;
     height: 4px;
     width: 0;
-    background: #C9A84C;
+    background: #C5A959;
     min-width: 0;
     transition: width 0.8s ease;
     border-radius: 0;
@@ -376,7 +376,7 @@
   }
 
   .v2-product-main__quantity-button-{{ section.id }}:hover {
-    background: rgba(201, 168, 76, 0.08);
+    background: rgba(197, 169, 89, 0.08);
     color: var(--v2-product-gold);
   }
 
@@ -477,7 +477,7 @@
   }
 
   .v2-product-main__button-{{ section.id }}:hover {
-    background: #d3b35b;
+    background: #C5A959;
   }
 
   .v2-product-main__button-{{ section.id }}[disabled] {
@@ -568,8 +568,8 @@
   }
 
   .v2-product-main__button-secondary-{{ section.id }}:hover {
-    background: rgba(201, 168, 76, 0.06);
-    border-color: rgba(201, 168, 76, 0.42);
+    background: rgba(197, 169, 89, 0.06);
+    border-color: rgba(197, 169, 89, 0.42);
   }
 
   .v2-product-main__error-{{ section.id }} {
@@ -635,7 +635,7 @@
     width: 5.8rem;
     height: 5.8rem;
     display: block;
-    background: #eabf50;
+    background: #C5A959;
     -webkit-mask: var(--v2-product-fact-icon) center / contain no-repeat;
     mask: var(--v2-product-fact-icon) center / contain no-repeat;
   }
@@ -1218,7 +1218,7 @@
         var progressPercent = editionSize > 0 ? Math.min(100, (total / editionSize) * 100) : 0;
         var visiblePercent = total > 0 ? Math.max(progressPercent, 1) : 0;
         barEl.style.background = visiblePercent > 0
-          ? 'linear-gradient(to right, #C9A84C 0%, #C9A84C ' + visiblePercent + '%, #1D1C1B ' + visiblePercent + '%, #1D1C1B 100%)'
+          ? 'linear-gradient(to right, #C5A959 0%, #C5A959 ' + visiblePercent + '%, #1D1C1B ' + visiblePercent + '%, #1D1C1B 100%)'
           : '#1D1C1B';
         fillEl.style.width = '0';
       }

@@ -1,9 +1,9 @@
 {%- style -%}
   .v2-edition-stats-{{ section.id }} {
-    --v2-gold: #c9a84c;
-    --v2-gold-dim: #7a6330;
+    --v2-gold: #C5A959;
+    --v2-gold-dim: #C5A959;
     --v2-surface: #0d0d0d;
-    --v2-border: rgba(201, 168, 76, 0.15);
+    --v2-border: rgba(197, 169, 89, 0.15);
     --v2-text-mid: #8f8779;
     background: var(--v2-surface);
     border-top: 1px solid var(--v2-border);
@@ -92,7 +92,7 @@
     border-radius: 50%;
     background: var(--v2-gold);
     transform: translateY(-50%);
-    box-shadow: 0 0 14px rgba(201, 168, 76, 0.45);
+    box-shadow: 0 0 14px rgba(197, 169, 89, 0.45);
   }
 
   @media screen and (max-width: 989px) {
@@ -217,7 +217,7 @@
           var percent = Math.max(0, Math.min(100, (totalCount / totalEditions) * 100));
           var visiblePercent = totalCount > 0 ? Math.max(percent, 1) : 0;
           revealedTrack.style.background = visiblePercent > 0
-            ? 'linear-gradient(to right, #C9A84C 0%, #C9A84C ' + visiblePercent + '%, #1D1C1B ' + visiblePercent + '%, #1D1C1B 100%)'
+            ? 'linear-gradient(to right, #C5A959 0%, #C5A959 ' + visiblePercent + '%, #1D1C1B ' + visiblePercent + '%, #1D1C1B 100%)'
             : '#1D1C1B';
         }
 

@@ -15,7 +15,7 @@
   if (diagnostics) {
     panel = document.createElement('output');
     panel.id = 'iris-footer-diagnostics';
-    panel.style.cssText = 'position:fixed;top:8px;left:8px;right:8px;z-index:2147483647;padding:10px;background:#202020;color:#fff;border:1px solid #c9a84c;font:12px/1.5 monospace;white-space:pre-wrap;pointer-events:none;';
+    panel.style.cssText = 'position:fixed;top:8px;left:8px;right:8px;z-index:2147483647;padding:10px;background:#202020;color:#fff;border:1px solid #C5A959;font:12px/1.5 monospace;white-space:pre-wrap;pointer-events:none;';
     document.body.appendChild(panel);
   }
 

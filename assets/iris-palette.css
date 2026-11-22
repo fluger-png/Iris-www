@@ -1,0 +1,26 @@
+:root {
+  --iris-gold: #C5A959;
+  --iris-gold-rgb: 197, 169, 89;
+}
+
+:root,
+.jdgm-widget {
+  --jdgm-primary-color: var(--iris-gold) !important;
+  --jdgm-secondary-color: rgba(var(--iris-gold-rgb), 0.1) !important;
+  --jdgm-star-color: var(--iris-gold) !important;
+  --jdgm-paginate-color: var(--iris-gold) !important;
+  --jdgm-reviewer-name-color: var(--iris-gold) !important;
+  --jdgm-write-review-bg-color: var(--iris-gold) !important;
+}
+
+html:root body .jdgm-star,
+html:root body .jdgm-widget .jdgm-star,
+html:root body .jm-star-rating__font-icon {
+  color: var(--iris-gold) !important;
+}
+
+html:root body .jm-button--primary:not(:disabled) {
+  background-color: var(--iris-gold) !important;
+  border-color: var(--iris-gold) !important;
+  color: #000000 !important;
+}

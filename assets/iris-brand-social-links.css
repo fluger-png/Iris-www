@@ -15,7 +15,7 @@
 }
 
 .iris-brand-links a {
-  color: #c9a84c;
+  color: #C5A959;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -38,7 +38,7 @@
   transform: translateX(-50%);
   padding: 4px 8px;
   background: #111;
-  border: 1px solid rgba(201, 168, 76, 0.4);
+  border: 1px solid rgba(197, 169, 89, 0.4);
   color: #ede8df;
   font-size: 14px;
   line-height: 1.4;
@@ -48,5 +48,5 @@
   visibility: hidden;
 }
 .iris-brand-links a:hover::after, .iris-brand-links a:focus-visible::after { opacity: 1; visibility: visible; }
-.iris-brand-links a:focus-visible { outline: 1px solid #c9a84c; outline-offset: 3px; }
+.iris-brand-links a:focus-visible { outline: 1px solid #C5A959; outline-offset: 3px; }
 .iris-brand-links[hidden], .iris-brand-links a[hidden] { display: none; }
