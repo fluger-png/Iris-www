@@ -14,7 +14,8 @@
       "settings": {
         "eyebrow": "IRIS NYC",
         "heading": "A new form of <em>Collectible Art</em>",
-        "description": "<p>Each IRIS is assigned in mystery, revealed through ownership, and anchored by physical gold. The object becomes fully known only when it becomes yours.</p>",
+        "letter_grid_heading": true,
+        "description": "",
         "primary_label": "Reveal My IRIS",
         "primary_link": "shopify://products/iris-the-unseen-edition",
         "secondary_label": "View Gallery",

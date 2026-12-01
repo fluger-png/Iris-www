@@ -11,9 +11,38 @@
   if section.settings.image_3 != blank
     assign hero_images_count = hero_images_count | plus: 1
   endif
+  if section.settings.letter_grid_heading
+    assign letter_grid_font = settings.type_header_font | font_modify: 'weight', '900'
+  endif
 -%}
 
 {%- style -%}
+  {%- if section.settings.letter_grid_heading -%}
+    {{ letter_grid_font | font_face: font_display: 'swap' }}
+
+    .v2-home-hero__title-{{ section.id }}.is-letter-grid {
+      width: 100%;
+      max-width: none;
+      font-family: {{ letter_grid_font.family }}, {{ letter_grid_font.fallback_families }};
+      font-size: 0;
+      font-style: normal;
+      font-weight: 900;
+      line-height: 0;
+      letter-spacing: 0;
+    }
+
+    .v2-home-hero__title-{{ section.id }} .iris-home-letter-grid {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1876 / 1312;
+      overflow: visible;
+      font-family: inherit;
+      font-style: normal;
+      letter-spacing: 0;
+    }
+  {%- endif -%}
+
   .v2-home-hero-{{ section.id }} {
     --v2-gold: #C5A959;
     --v2-gold-light: #C5A959;
@@ -318,7 +347,13 @@
       {%- endif -%}
 
       {%- if section.settings.heading != blank -%}
-        <h1 class="v2-home-hero__title-{{ section.id }}">{{ section.settings.heading }}</h1>
+        {%- if section.settings.letter_grid_heading -%}
+          <h1 class="v2-home-hero__title-{{ section.id }} is-letter-grid" data-iris-letter-grid-heading>
+            {% render 'iris-home-letter-grid', heading: section.settings.heading %}
+          </h1>
+        {%- else -%}
+          <h1 class="v2-home-hero__title-{{ section.id }}">{{ section.settings.heading }}</h1>
+        {%- endif -%}
       {%- endif -%}
 
       {%- if section.settings.description != blank -%}
@@ -531,6 +566,12 @@
       "id": "heading",
       "label": "Heading",
       "default": "A new form of <em>collectible art</em>"
+    },
+    {
+      "type": "checkbox",
+      "id": "letter_grid_heading",
+      "label": "Letter-grid heading",
+      "default": false
     },
     {
       "type": "richtext",
