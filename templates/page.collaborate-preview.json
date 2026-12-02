@@ -1,0 +1,22 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "iris-partner-program",
+      "settings": {
+        "minimum_price": 120,
+        "example_cost": 85,
+        "example_price": 160
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,240 @@
+{%- liquid
+  assign application_id = 'PartnerApplication-' | append: section.id
+  assign apply_anchor = 'PartnerApply-' | append: section.id
+  assign process_anchor = 'PartnerProcess-' | append: section.id
+  assign private_anchor = 'PartnerPrivate-' | append: section.id
+  assign minimum_price = section.settings.minimum_price | default: 120
+  assign example_cost = section.settings.example_cost | default: 85
+  assign example_price = section.settings.example_price | default: 160
+  assign minimum_cents = minimum_price | times: 100
+  assign cost_cents = example_cost | times: 100
+  assign button_font = settings.type_header_font | font_modify: 'weight', '900'
+  assign hero_url = section.settings.hero_image_url | default: 'https://cdn.shopify.com/s/files/1/0710/5239/4589/files/faq-banner.png?v=1770948543'
+-%}
+{{ 'iris-partner-program.css' | asset_url | stylesheet_tag }}
+{%- style -%}{{ button_font | font_face: font_display: 'swap' }}{%- endstyle -%}
+
+<div class="iris-partner-program" data-iris-partner-program>
+  <section class="pp-hero" aria-labelledby="PartnerHeading-{{ section.id }}">
+    <div class="pp-hero__media">
+      {%- if section.settings.hero_video != blank -%}
+        {{ section.settings.hero_video | video_tag: image_size: '2000x', autoplay: false, loop: true, muted: true, controls: true, playsinline: true, preload: 'metadata', class: 'pp-hero__video' }}
+        <button class="pp-video-control" type="button" data-partner-video-toggle aria-label="Play video" title="Play video" hidden>
+          <span data-partner-play>{{ 'icon-play.svg' | inline_asset_content }}</span>
+          <span data-partner-pause hidden>{{ 'icon-pause.svg' | inline_asset_content }}</span>
+        </button>
+      {%- elsif section.settings.hero_image != blank -%}
+        {{ section.settings.hero_image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: 'Original IRIS artwork sketches with physical gold' }}
+      {%- else -%}
+        {% # The fallback is the supplied Shopify Files URL, not a theme asset. %}
+        {% # theme-check-disable RemoteAsset %}
+        <img src="{{ hero_url | escape }}" width="1536" height="868" alt="Original IRIS artwork sketches with physical gold" loading="eager" fetchpriority="high">
+        {% # theme-check-enable RemoteAsset %}
+      {%- endif -%}
+    </div>
+    <div class="pp-container pp-hero__inner">
+      <div class="pp-hero__copy">
+        <p class="pp-eyebrow">IRIS Partner Program · New York</p>
+        <h1 id="PartnerHeading-{{ section.id }}">Your art,<br><em>in real gold.</em></h1>
+        <p class="pp-hero__intro">Launch your own collectible edition. We produce every piece with 24K gold, ship it worldwide and sell it for you. You get paid every month.</p>
+        <div class="pp-actions">
+          <a class="pp-button" href="#{{ apply_anchor }}">Start your edition</a>
+          <a class="pp-text-link" href="#{{ process_anchor }}">See how it works <span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></a>
+        </div>
+        <p class="pp-trust">No upfront production cost for public editions <span aria-hidden="true">·</span> You keep full rights to your art</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-section" aria-labelledby="PartnerProof-{{ section.id }}">
+    <div class="pp-container">
+      <div class="pp-section-intro">
+        <h2 id="PartnerProof-{{ section.id }}">Already launched on IRIS</h2>
+        <p>Gugoco, an Armenian jewelry and design brand, turned its visual identity into two IRIS collections: Ararat Heart and Sayat Nova. Same art, new format, new audience: art collectors.</p>
+      </div>
+      <div class="pp-proof-grid">
+        {%- assign proof_handles = 'ararat-heart,sayat-nova' | split: ',' -%}
+        {%- for handle in proof_handles -%}
+          {%- liquid
+            if handle == 'ararat-heart'
+              assign proof_title = 'Ararat Heart'
+              assign fallback = 'https://pub-5c6f0538ba3a49bc8622e2c681b7bb2c.r2.dev/collections/cmoka2qji0000126iropreon7/da0215d5-1518-4cb5-8c9d-2a7dd79f7ea2.png'
+            else
+              assign proof_title = 'Sayat Nova'
+              assign fallback = 'https://pub-5c6f0538ba3a49bc8622e2c681b7bb2c.r2.dev/collections/cmohivwxy000011kgmfmuybtx/b2b1a9ff-f8a6-4c30-a0e5-45f5c502f501.png'
+            endif
+          -%}
+          <a class="pp-proof" href="/products/{{ handle }}" data-partner-proof="{{ handle }}">
+            <div class="pp-proof__media">
+              <img data-partner-banner data-fallback-src="{{ fallback }}" width="1600" height="900" alt="{{ proof_title }} by Gugoco" loading="lazy" hidden>
+              {% # Partner banners are hosted by the registry, outside the theme. %}
+              {% # theme-check-disable RemoteAsset %}
+              <noscript><img src="{{ fallback }}" width="1600" height="900" alt="{{ proof_title }} by Gugoco" loading="lazy"></noscript>
+              {% # theme-check-enable RemoteAsset %}
+            </div>
+            <div class="pp-proof__caption"><div><h3>{{ proof_title }}</h3><p>By Gugoco</p></div><span class="pp-arrow" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></div>
+          </a>
+        {%- endfor -%}
+      </div>
+      <a class="pp-text-link pp-section-link" href="{{ routes.collections_url }}">View the collections <span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></a>
+    </div>
+  </section>
+
+  <section class="pp-section pp-section--surface pp-anchor" id="{{ process_anchor }}" aria-labelledby="PartnerSteps-{{ section.id }}">
+    <div class="pp-container">
+      <h2 id="PartnerSteps-{{ section.id }}">Three steps.<br>We do the heavy lifting.</h2>
+      <ol class="pp-steps">
+        <li><span class="pp-step-number" aria-hidden="true">01</span><h3>Send your art.</h3><p>Upload your artwork files and tell us about your edition. We reply within 5 business days.</p></li>
+        <li><span class="pp-step-number" aria-hidden="true">02</span><h3>We make and sell it.</h3><p>We produce each piece with real gold, approve a sample with you, list your edition and handle every order.</p></li>
+        <li><span class="pp-step-number" aria-hidden="true">03</span><h3>You get paid.</h3><p>Payouts on the 15th of every month. Track every sale in your partner dashboard.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pp-section" aria-labelledby="PartnerPackages-{{ section.id }}">
+    <div class="pp-container">
+      <h2 id="PartnerPackages-{{ section.id }}">Pick your edition size</h2>
+      <div class="pp-packages">
+        {%- assign package_names = 'Artist,Studio,Gallery' | split: ',' -%}
+        {%- for package in package_names -%}
+          {%- liquid
+            case package
+              when 'Artist'
+                assign artwork_count = '1'
+                assign piece_count = '100'
+                assign setup_fee = '$0'
+                assign share = '70%'
+                assign mystery = 'No, one artwork'
+                assign extras = 'Edition page'
+              when 'Studio'
+                assign artwork_count = '10'
+                assign piece_count = '1,000'
+                assign setup_fee = '$0'
+                assign share = '75%'
+                assign mystery = 'Yes'
+                assign extras = 'Dedicated landing page'
+              when 'Gallery'
+                assign artwork_count = '100'
+                assign piece_count = '10,000'
+                assign setup_fee = '$5,000'
+                assign share = '80%'
+                assign mystery = 'Yes'
+                assign extras = 'Branded microsite, custom packaging, PR support'
+            endcase
+          -%}
+          <article class="pp-package">
+            <h3>{{ package }}</h3>
+            <dl>
+              <div><dt>Artworks</dt><dd>{{ artwork_count }}</dd></div>
+              <div><dt>Pieces</dt><dd>{{ piece_count }}</dd></div>
+              <div><dt>Setup fee</dt><dd>{{ setup_fee }}</dd></div>
+              <div><dt>Your share of margin</dt><dd class="pp-package__share">{{ share }}</dd></div>
+              <div><dt>Mystery reveal</dt><dd>{{ mystery }}</dd></div>
+              <div class="pp-package__extras"><dt>Extras</dt><dd>{{ extras }}</dd></div>
+            </dl>
+            <a class="pp-button pp-button--outline" href="#{{ apply_anchor }}" data-partner-edition="{{ package }}" data-partner-role="{{ package }}">Apply <span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></a>
+          </article>
+        {%- endfor -%}
+      </div>
+      <details class="pp-private pp-anchor" id="{{ private_anchor }}">
+        <summary>Need a private edition for client gifts or events? <span>See Private &amp; Corporate editions <span class="pp-inline-arrow" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></span></summary>
+        <div class="pp-private__body"><p>For client gifts, brand events and private commissions. Private editions are produced against an agreed upfront quote and do not need a public IRIS listing. Tell us your artwork, quantity and delivery date, and we'll prepare a production quote.</p><a class="pp-text-link" href="#{{ apply_anchor }}" data-partner-edition="Private &amp; Corporate" data-partner-role="Brand">Discuss a private edition <span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></a></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="pp-section pp-section--surface" aria-labelledby="PartnerEarnings-{{ section.id }}">
+    <div class="pp-container">
+      <div class="pp-section-intro"><h2 id="PartnerEarnings-{{ section.id }}">What you could earn</h2><p>You set the price. We subtract production cost, then split what's left. Nothing else is deducted.</p></div>
+      <table class="pp-earnings">
+        <caption class="visually-hidden">Illustrative earnings if the full edition sells, using {{ cost_cents | money_without_trailing_zeros }} production cost per piece.</caption>
+        <thead><tr><th scope="col">If the full edition sells at</th><th scope="col">Artist <span>(100 pieces)</span></th><th scope="col">Studio <span>(1,000 pieces)</span></th><th scope="col">Gallery <span>(10,000 pieces)</span></th></tr></thead>
+        <tbody>
+          {%- for row in (1..2) -%}
+            {%- liquid
+              if row == 1
+                assign sale_price = minimum_price
+              else
+                assign sale_price = example_price
+              endif
+              assign sale_cents = sale_price | times: 100
+              assign margin = sale_price | minus: example_cost
+              assign artist_earnings = margin | times: 100 | times: 70
+              assign studio_earnings = margin | times: 1000 | times: 75
+              assign gallery_earnings = margin | times: 10000 | times: 80
+            -%}
+            <tr><th scope="row">{{ sale_cents | money_without_trailing_zeros }}{% if row == 1 %} <span>(minimum)</span>{% endif %}</th><td data-label="Artist (100)">{{ artist_earnings | money_without_trailing_zeros }}</td><td data-label="Studio (1,000)">{{ studio_earnings | money_without_trailing_zeros }}</td><td data-label="Gallery (10,000)">{{ gallery_earnings | money_without_trailing_zeros }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <div class="pp-fine-print"><p>Your earnings = (your price − production cost) × your share. Production cost follows the gold price. Gallery setup fee not included.</p><p>Examples assume {{ cost_cents | money_without_trailing_zeros }} production cost per piece and the full edition selling. All figures are in USD.</p></div>
+    </div>
+  </section>
+
+  <section class="pp-section" aria-labelledby="PartnerHandles-{{ section.id }}">
+    <div class="pp-container">
+      <h2 id="PartnerHandles-{{ section.id }}">You bring the art.<br>We handle the rest.</h2>
+      <div class="pp-services">
+        <div><span class="pp-service-icon" aria-hidden="true">{{ 'icon-star.svg' | inline_asset_content }}</span><h3>Real gold</h3><p>24K gold in every piece</p></div>
+        <div><span class="pp-service-icon" aria-hidden="true">{{ 'icon-box.svg' | inline_asset_content }}</span><h3>Production</h3><p>Handmade, numbered, quality checked</p></div>
+        <div><span class="pp-service-icon" aria-hidden="true">{{ 'icon-lock.svg' | inline_asset_content }}</span><h3>NFC + Passport</h3><p>Each piece verified and linked to its owner</p></div>
+        <div><span class="pp-service-icon" aria-hidden="true">{{ 'icon-truck.svg' | inline_asset_content }}</span><h3>Worldwide shipping</h3><p>Delivered in 5 to 10 business days</p></div>
+        <div><span class="pp-service-icon" aria-hidden="true">{{ 'icon-cart.svg' | inline_asset_content }}</span><h3>Sales &amp; support</h3><p>Checkout, payments and customer care</p></div>
+        <div><span class="pp-service-icon" aria-hidden="true">{{ 'icon-clipboard.svg' | inline_asset_content }}</span><h3>Partner dashboard</h3><p>Every sale and payout in real time</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-section pp-section--surface" aria-label="Questions and application">
+    <div class="pp-container pp-bottom">
+      <div class="pp-faq">
+        <h2>Good questions</h2>
+        <details><summary>What does it cost me?<span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span></summary><p>Nothing upfront for Artist and Studio editions. Production cost comes out of each sale. Gallery editions have a one-time $5,000 setup fee.</p></details>
+        <details><summary>How is the price set?<span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span></summary><p>You choose it, at or above our minimum (currently {{ minimum_cents | money_without_trailing_zeros }}, linked to the gold price). The higher your price, the more you earn per piece.</p></details>
+        <details><summary>Do I keep the rights to my art?<span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span></summary><p>Yes. You keep full copyright. IRIS only gets a license to produce and sell your agreed edition.</p></details>
+        <details><summary>How long until my edition is live?<span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span></summary><p>About 4 to 8 weeks. We send you a sample first, and full production starts once you approve it.</p></details>
+        <details><summary>How do I get paid?<span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span></summary><p>On the 15th of every month, by bank transfer or PayPal, for all sales from the month before.</p></details>
+      </div>
+      <div class="pp-application pp-anchor" id="{{ apply_anchor }}">
+        <h2>Start your edition</h2>
+        <p class="pp-form-intro">Tell us a little about your work. We reply within 5 business days.</p>
+        {%- form 'contact', id: application_id, class: 'pp-form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="pp-form-success" role="status" tabindex="-1" data-partner-success>Thank you! We'll be in touch within 5 business days.</p>
+          {%- else -%}
+            {%- if form.errors -%}<div class="pp-form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+            <input type="hidden" name="contact[page]" value="Collaborate">
+            <input type="hidden" name="contact[application]" value="IRIS Partner Program">
+            <input type="hidden" name="contact[requested_edition]" value="Not selected" data-partner-edition-input>
+            <div class="pp-form-grid">
+              <div><label for="PartnerName-{{ section.id }}">Name</label><input id="PartnerName-{{ section.id }}" name="contact[name]" type="text" autocomplete="name" value="{{ form.name | escape }}" maxlength="200" required></div>
+              <div><label for="PartnerEmail-{{ section.id }}">Email</label><input id="PartnerEmail-{{ section.id }}" name="contact[email]" type="email" autocomplete="email" autocapitalize="off" value="{{ form.email | escape }}" required></div>
+              <div class="pp-form-full"><label for="PartnerType-{{ section.id }}">I am a…</label><select id="PartnerType-{{ section.id }}" name="contact[collaboration_type]" required><option value="" selected disabled>Select</option><option>Artist</option><option>Studio</option><option>Gallery</option><option>Brand</option><option>Other</option></select></div>
+              <div class="pp-form-full"><label for="PartnerWork-{{ section.id }}">Link to your work <span>(Instagram or website)</span></label><input id="PartnerWork-{{ section.id }}" name="contact[website]" type="url" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="https://" maxlength="2048" required></div>
+              <div class="pp-form-full"><label for="PartnerIdea-{{ section.id }}">Your idea in one or two sentences <span>(optional)</span></label><textarea id="PartnerIdea-{{ section.id }}" name="contact[body]" rows="4" maxlength="2000">{{ form.body | escape }}</textarea></div>
+              <div class="pp-form-full"><button class="pp-button" type="submit">Send application <span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></button></div>
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </section>
+</div>
+<script src="{{ 'iris-partner-program.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "IRIS Partner Program",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "text", "id": "hero_image_url", "label": "Hero image URL", "default": "https://cdn.shopify.com/s/files/1/0710/5239/4589/files/faq-banner.png?v=1770948543" },
+    { "type": "video", "id": "hero_video", "label": "Reveal video (optional)" },
+    { "type": "number", "id": "minimum_price", "label": "Minimum price (USD)", "default": 120 },
+    { "type": "number", "id": "example_cost", "label": "Example production cost (USD)", "default": 85 },
+    { "type": "number", "id": "example_price", "label": "Second example price (USD)", "default": 160 }
+  ],
+  "presets": [{ "name": "IRIS Partner Program" }]
+}
+{% endschema %}
