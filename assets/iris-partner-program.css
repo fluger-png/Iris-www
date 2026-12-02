@@ -121,6 +121,7 @@
 .pp-faq details[open] summary > span { transform: rotate(45deg); }
 .pp-faq details > p { color: var(--pp-muted); padding: 0 36px 24px 0; font-size: 19px; }
 .pp-form-intro { color: var(--pp-muted); margin-bottom: 28px !important; }
+.pp-form { scroll-margin-top: 140px; }
 .pp-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; }
 .pp-form-grid > div { min-width: 0; }
 .pp-form-full { grid-column: 1 / -1; }

@@ -24,7 +24,10 @@
       });
     }
     var success = root.querySelector('[data-partner-success]');
-    if (success) success.focus();
+    if (success) {
+      success.focus({ preventScroll: true });
+      success.scrollIntoView({ block: 'center' });
+    }
 
     root.querySelectorAll('[data-partner-proof]').forEach(function (card) {
       var image = card.querySelector('[data-partner-banner]');
