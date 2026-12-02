@@ -15,7 +15,13 @@
         "minimum_price": 120,
         "example_cost": 85,
         "example_price": 160
-      }
+      },
+      "blocks": {
+        "proof_ararat": { "type": "collaboration", "settings": { "product": "ararat-heart", "partner": "Gugoco", "summary": "Mount Ararat, shaped into a heart." } },
+        "proof_sayat": { "type": "collaboration", "settings": { "product": "sayat-nova", "partner": "Gugoco", "summary": "A tribute to Sayat Nova." } },
+        "proof_okg": { "type": "collaboration", "settings": { "product": "the-art-of-adornment", "partner": "OKG", "summary": "Jewelry meets collectible art." } }
+      },
+      "block_order": ["proof_ararat", "proof_sayat", "proof_okg"]
     }
   },
   "order": [
