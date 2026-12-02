@@ -1,0 +1,37 @@
+{%- liquid
+  assign proof_title = proof_product.title
+  assign proof_partner = proof_partner | default: proof_product.vendor
+  assign proof_photo = proof_image | default: proof_product.featured_image
+  assign fallback = blank
+  if proof_photo != blank
+    assign fallback = proof_photo | image_url: width: 1200
+  endif
+  if proof_image == blank
+    case proof_product.handle
+      when 'ararat-heart'
+        assign fallback = 'https://pub-5c6f0538ba3a49bc8622e2c681b7bb2c.r2.dev/collections/cmoka2qji0000126iropreon7/da0215d5-1518-4cb5-8c9d-2a7dd79f7ea2.png'
+      when 'sayat-nova'
+        assign fallback = 'https://pub-5c6f0538ba3a49bc8622e2c681b7bb2c.r2.dev/collections/cmohivwxy000011kgmfmuybtx/b2b1a9ff-f8a6-4c30-a0e5-45f5c502f501.png'
+      when 'the-art-of-adornment'
+        assign fallback = 'https://pub-5c6f0538ba3a49bc8622e2c681b7bb2c.r2.dev/collections/cmw32xjuf0001vmeu6pcuy2wi/a5989e15-13fa-4de3-91f1-34dd987b73eb.png'
+    endcase
+  endif
+-%}
+<article class="pp-proof pp-proof--collection" role="listitem" data-partner-proof="{{ proof_product.handle | escape }}" {{ block_attributes }}>
+  <a class="pp-proof__media" href="{{ proof_product.url }}" data-partner-proof-link aria-label="View collection: {{ proof_title | escape }}">
+    <img data-partner-banner data-fallback-src="{{ fallback | escape }}"{% if proof_image != blank %} data-partner-banner-fixed{% endif %} width="1600" height="900" alt="{{ proof_title | escape }} by {{ proof_partner | escape }}" loading="lazy" hidden>
+    {% # Partner-supplied banners can be hosted outside Shopify's theme assets. %}
+    {% # theme-check-disable RemoteAsset %}
+    {%- if fallback != blank -%}<noscript><img src="{{ fallback | escape }}" width="1600" height="900" alt="{{ proof_title | escape }} by {{ proof_partner | escape }}" loading="lazy"></noscript>{%- endif -%}
+    {% # theme-check-enable RemoteAsset %}
+  </a>
+  <div class="pp-proof__caption">
+    <p class="pp-proof__partner">{{ proof_partner | escape }}</p>
+    <h3>{{ proof_title | escape }}</h3>
+    <p class="pp-proof__summary">{{ proof_summary | escape }}</p>
+    <div class="pp-proof__footer">
+      <span class="pp-proof__price">{% if proof_product.price_varies %}<span>From </span>{% endif %}{{ proof_product.price | money_without_trailing_zeros }}</span>
+      <a class="pp-text-link pp-proof__view" href="{{ proof_product.url }}" data-partner-proof-link aria-label="View collection: {{ proof_title | escape }}">View collection <span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></a>
+    </div>
+  </div>
+</article>

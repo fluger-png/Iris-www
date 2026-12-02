@@ -49,34 +49,55 @@
   <section class="pp-section" aria-labelledby="PartnerProof-{{ section.id }}">
     <div class="pp-container">
       <div class="pp-section-intro">
-        <h2 id="PartnerProof-{{ section.id }}">Already launched on IRIS</h2>
-        <p>Gugoco, an Armenian jewelry and design brand, turned its visual identity into two IRIS collections: Ararat Heart and Sayat Nova. Same art, new format, new audience: art collectors.</p>
+        <h2 id="PartnerProof-{{ section.id }}">Collaborations on IRIS</h2>
+        <p>Brands and artists who turned their visual identity into gold-backed collectibles.</p>
       </div>
-      <div class="pp-proof-grid">
-        {%- assign proof_handles = 'ararat-heart,sayat-nova' | split: ',' -%}
-        {%- for handle in proof_handles -%}
+      <div class="pp-proof-rail" role="list" id="PartnerProofTrack-{{ section.id }}" aria-labelledby="PartnerProof-{{ section.id }}" tabindex="0" data-partner-proof-track>
+        {%- liquid
+          assign proof_items = section.blocks | where: 'type', 'collaboration'
+          assign using_default_proof = false
+          if proof_items.size == 0
+            assign proof_items = 'ararat-heart,sayat-nova,the-art-of-adornment' | split: ','
+            assign using_default_proof = true
+          endif
+        -%}
+        {%- for item in proof_items -%}
           {%- liquid
-            if handle == 'ararat-heart'
-              assign proof_title = 'Ararat Heart'
-              assign fallback = 'https://pub-5c6f0538ba3a49bc8622e2c681b7bb2c.r2.dev/collections/cmoka2qji0000126iropreon7/da0215d5-1518-4cb5-8c9d-2a7dd79f7ea2.png'
+            assign proof_image = blank
+            assign block_attributes = blank
+            if using_default_proof
+              assign proof_product = all_products[item]
+              case item
+                when 'ararat-heart'
+                  assign proof_partner = 'Gugoco'
+                  assign proof_summary = 'Mount Ararat, shaped into a heart.'
+                when 'sayat-nova'
+                  assign proof_partner = 'Gugoco'
+                  assign proof_summary = 'A tribute to Sayat Nova.'
+                when 'the-art-of-adornment'
+                  assign proof_partner = 'OKG'
+                  assign proof_summary = 'Jewelry meets collectible art.'
+              endcase
             else
-              assign proof_title = 'Sayat Nova'
-              assign fallback = 'https://pub-5c6f0538ba3a49bc8622e2c681b7bb2c.r2.dev/collections/cmohivwxy000011kgmfmuybtx/b2b1a9ff-f8a6-4c30-a0e5-45f5c502f501.png'
+              assign proof_product = item.settings.product
+              assign proof_partner = item.settings.partner
+              assign proof_summary = item.settings.summary
+              assign proof_image = item.settings.image
+              assign block_attributes = item.shopify_attributes
             endif
           -%}
-          <a class="pp-proof" href="/products/{{ handle }}" data-partner-proof="{{ handle }}">
-            <div class="pp-proof__media">
-              <img data-partner-banner data-fallback-src="{{ fallback }}" width="1600" height="900" alt="{{ proof_title }} by Gugoco" loading="lazy" hidden>
-              {% # Partner banners are hosted by the registry, outside the theme. %}
-              {% # theme-check-disable RemoteAsset %}
-              <noscript><img src="{{ fallback }}" width="1600" height="900" alt="{{ proof_title }} by Gugoco" loading="lazy"></noscript>
-              {% # theme-check-enable RemoteAsset %}
-            </div>
-            <div class="pp-proof__caption"><div><h3>{{ proof_title }}</h3><p>By Gugoco</p></div><span class="pp-arrow" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></div>
-          </a>
+          {%- if proof_product != blank -%}
+            {% render 'iris-partner-proof-card', proof_product: proof_product, proof_partner: proof_partner, proof_summary: proof_summary, proof_image: proof_image, block_attributes: block_attributes %}
+          {%- endif -%}
         {%- endfor -%}
       </div>
-      <a class="pp-text-link pp-section-link" href="{{ routes.collections_url }}">View the collections <span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></a>
+      <div class="pp-proof-bottom">
+        <div class="pp-proof-invitation"><p>Your collection could be next <span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></p><a class="pp-text-link" href="#{{ apply_anchor }}">Start your edition</a></div>
+        <div class="pp-proof-controls" data-partner-proof-controls hidden>
+          <button class="pp-proof-prev" type="button" data-partner-proof-prev aria-label="Previous collaboration" title="Previous collaboration" aria-controls="PartnerProofTrack-{{ section.id }}">{{ 'icon-arrow.svg' | inline_asset_content }}</button>
+          <button type="button" data-partner-proof-next aria-label="Next collaboration" title="Next collaboration" aria-controls="PartnerProofTrack-{{ section.id }}">{{ 'icon-arrow.svg' | inline_asset_content }}</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -235,6 +256,28 @@
     { "type": "number", "id": "example_cost", "label": "Example production cost (USD)", "default": 85 },
     { "type": "number", "id": "example_price", "label": "Second example price (USD)", "default": 160 }
   ],
-  "presets": [{ "name": "IRIS Partner Program" }]
+  "max_blocks": 50,
+  "blocks": [
+    {
+      "type": "collaboration",
+      "name": "Collaboration",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Collection product" },
+        { "type": "text", "id": "partner", "label": "Partner name" },
+        { "type": "text", "id": "summary", "label": "One-line description" },
+        { "type": "image_picker", "id": "image", "label": "Photo override (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "IRIS Partner Program",
+      "blocks": [
+        { "type": "collaboration", "settings": { "product": "ararat-heart", "partner": "Gugoco", "summary": "Mount Ararat, shaped into a heart." } },
+        { "type": "collaboration", "settings": { "product": "sayat-nova", "partner": "Gugoco", "summary": "A tribute to Sayat Nova." } },
+        { "type": "collaboration", "settings": { "product": "the-art-of-adornment", "partner": "OKG", "summary": "Jewelry meets collectible art." } }
+      ]
+    }
+  ]
 }
 {% endschema %}

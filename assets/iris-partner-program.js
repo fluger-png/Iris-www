@@ -33,6 +33,7 @@
       var image = card.querySelector('[data-partner-banner]');
       var fallback = image.dataset.fallbackSrc;
       function loadImage(url) {
+        if (!url) return;
         image.loading = 'eager';
         image.fetchPriority = 'low';
         image.onload = function () { image.hidden = false; };
@@ -41,6 +42,10 @@
         };
         image.src = url;
       }
+      if (image.hasAttribute('data-partner-banner-fixed')) {
+        loadImage(fallback);
+        return;
+      }
       var controller = new AbortController();
       var timeout = setTimeout(function () { controller.abort(); }, 3500);
       fetch('/apps/iris/collection-presentation?handle=' + encodeURIComponent(card.dataset.partnerProof), {
@@ -48,12 +53,49 @@
       })
         .then(function (response) { if (!response.ok) throw new Error('presentation_unavailable'); return response.json(); })
         .then(function (data) {
-          if (typeof data.product_url === 'string' && /^\/products\/[a-z0-9-]+$/.test(data.product_url)) card.href = data.product_url;
+          if (typeof data.product_url === 'string' && /^\/products\/[a-z0-9-]+$/.test(data.product_url)) {
+            if (card.matches('a')) card.href = data.product_url;
+            card.querySelectorAll('[data-partner-proof-link]').forEach(function (link) { link.href = data.product_url; });
+          }
           loadImage(typeof data.banner_url === 'string' && /^https:\/\//.test(data.banner_url) ? data.banner_url : fallback);
         })
         .catch(function () { loadImage(fallback); })
         .finally(function () { clearTimeout(timeout); });
     });
+
+    var track = root.querySelector('[data-partner-proof-track]');
+    if (track) {
+      var controls = root.querySelector('[data-partner-proof-controls]');
+      var previous = root.querySelector('[data-partner-proof-prev]');
+      var next = root.querySelector('[data-partner-proof-next]');
+      function updateTrack() {
+        var maximum = Math.max(0, track.scrollWidth - track.clientWidth);
+        controls.hidden = maximum <= 2 || window.matchMedia('(max-width: 749px)').matches;
+        track.tabIndex = maximum > 2 ? 0 : -1;
+        previous.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= maximum - 2;
+      }
+      function scrollToCard(left) {
+        track.scrollTo({ left: left, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      function cardStep() {
+        var card = track.firstElementChild;
+        return card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : 0;
+      }
+      previous.addEventListener('click', function () { scrollToCard(track.scrollLeft - cardStep()); });
+      next.addEventListener('click', function () { scrollToCard(track.scrollLeft + cardStep()); });
+      track.addEventListener('scroll', updateTrack, { passive: true });
+      track.addEventListener('keydown', function (event) {
+        if (event.target !== track || ['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(event.key) === -1) return;
+        event.preventDefault();
+        if (event.key === 'Home') scrollToCard(0);
+        else if (event.key === 'End') scrollToCard(track.scrollWidth);
+        else scrollToCard(track.scrollLeft + (event.key === 'ArrowRight' ? cardStep() : -cardStep()));
+      });
+      if (window.ResizeObserver) new ResizeObserver(updateTrack).observe(track);
+      if (window.MutationObserver) new MutationObserver(updateTrack).observe(track, { childList: true });
+      updateTrack();
+    }
 
     var video = root.querySelector('.pp-hero__video');
     var toggle = root.querySelector('[data-partner-video-toggle]');

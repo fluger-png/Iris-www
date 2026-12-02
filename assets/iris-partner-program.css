@@ -73,6 +73,38 @@
 .pp-proof__caption p { margin-top: 6px; color: var(--pp-muted); font-size: 18px; }
 .pp-arrow { color: var(--pp-gold); }
 .pp-section-link { margin-top: 32px; }
+.pp-proof-rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px;
+  overflow-x: auto; overflow-y: hidden; padding-bottom: 16px;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--pp-gold) #191919;
+}
+.pp-proof-rail::-webkit-scrollbar { height: 5px; }
+.pp-proof-rail::-webkit-scrollbar-track { background: #191919; }
+.pp-proof-rail::-webkit-scrollbar-thumb { background: var(--pp-gold); }
+.pp-proof-rail:focus-visible { outline: 2px solid var(--pp-gold); outline-offset: -2px; }
+.iris-partner-program .pp-proof--collection { display: flex; flex-direction: column; min-width: 0; padding-bottom: 20px; border-bottom: 1px solid var(--pp-border); scroll-snap-align: start; }
+.pp-proof--collection .pp-proof__media { display: block; flex: 0 0 auto; }
+.pp-proof--collection .pp-proof__media:focus-visible, .pp-proof--collection .pp-proof__view:focus-visible { outline-offset: -2px; }
+.pp-proof--collection .pp-proof__caption { display: flex; flex-direction: column; align-items: stretch; justify-content: initial; gap: 0; flex: 1; padding-top: 18px; }
+.pp-proof--collection .pp-proof__partner { color: var(--pp-gold); font-size: 16px; margin: 0 0 7px; }
+.pp-proof--collection .pp-proof__caption h3 { font-size: 22px; overflow-wrap: anywhere; }
+.pp-proof--collection .pp-proof__summary { min-height: 1.5em; margin: 12px 0 0; font-size: 18px; line-height: 1.5; }
+.pp-proof__footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 22px; }
+.pp-proof__price { color: var(--pp-gold); font-family: var(--font-heading-family); font-size: 22px; line-height: 1.3; white-space: nowrap; }
+.pp-proof__price > span { font-family: var(--font-body-family); font-size: 16px; }
+.iris-partner-program .pp-proof__view { min-height: 44px; gap: 8px; font-size: 17px; white-space: nowrap; }
+.pp-proof__view svg { width: 16px; flex-basis: 16px; }
+.pp-proof-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-top: 24px; }
+.pp-proof-invitation { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+.pp-proof-invitation > p { display: inline-flex; align-items: center; gap: 12px; color: var(--pp-muted); }
+.pp-proof-invitation svg { display: block; width: 18px; height: 14px; color: var(--pp-gold); }
+.pp-proof-controls { display: flex; gap: 8px; }
+.pp-proof-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--pp-border); border-radius: 4px; background: transparent; color: var(--pp-gold); cursor: pointer; }
+.pp-proof-controls button:hover:not(:disabled) { border-color: var(--pp-gold); }
+.pp-proof-controls button:disabled { opacity: .3; cursor: default; }
+.pp-proof-controls svg { display: block; width: 18px; height: 14px; }
+.pp-proof-prev svg { transform: rotate(180deg); }
 .pp-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin: 48px 0 0; padding: 0; }
 .pp-steps li { min-width: 0; border-top: 1px solid var(--pp-border); padding-top: 24px; }
 .pp-step-number { display: block; color: var(--pp-gold); font-family: var(--font-heading-family); font-size: 16px; margin-bottom: 28px; }
@@ -151,6 +183,7 @@
   .pp-hero__copy { max-width: 560px; }
   .pp-hero::after { background: linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.8) 55%, rgba(0,0,0,.3)); }
   .pp-section-intro { grid-template-columns: 1fr; gap: 24px; }
+  .pp-proof-rail { grid-auto-columns: calc((100% - 40px) / 2.2); gap: 20px; }
   .pp-steps { gap: 28px; }
   .pp-steps h3 { font-size: 20px; }
   .pp-packages { gap: 12px; }
@@ -180,6 +213,12 @@
   .pp-proof-grid, .pp-steps, .pp-packages { grid-template-columns: 1fr; gap: 32px; }
   .pp-proof__caption { padding-top: 16px; }
   .pp-proof__caption h3 { font-size: 22px; }
+  .pp-proof-rail { grid-auto-columns: calc((100% - 20px) / 1.2); }
+  .pp-proof--collection .pp-proof__caption h3 { font-size: 20px; }
+  .pp-proof--collection .pp-proof__summary { font-size: 17px; }
+  .pp-proof__price { font-size: 20px; }
+  .iris-partner-program .pp-proof__view { font-size: 16px; }
+  .pp-proof-controls { display: none; }
   .pp-steps, .pp-packages, .pp-services { margin-top: 32px; }
   .pp-step-number { margin-bottom: 16px; }
   .pp-steps h3 { margin-bottom: 12px; }
