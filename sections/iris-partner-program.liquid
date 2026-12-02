@@ -8,13 +8,20 @@
   assign example_price = section.settings.example_price | default: 160
   assign minimum_cents = minimum_price | times: 100
   assign cost_cents = example_cost | times: 100
+  assign artist_launch_date = '2027-01-31'
+  assign artist_launch_expires = artist_launch_date | append: 'T23:59:59-05:00' | date: '%s' | plus: 0
+  assign current_timestamp = 'now' | date: '%s' | plus: 0
+  assign artist_launch_active = false
+  if artist_launch_expires > 0 and current_timestamp <= artist_launch_expires
+    assign artist_launch_active = true
+  endif
   assign button_font = settings.type_header_font | font_modify: 'weight', '900'
   assign hero_url = section.settings.hero_image_url | default: 'https://cdn.shopify.com/s/files/1/0710/5239/4589/files/faq-banner.png?v=1770948543'
 -%}
 {{ 'iris-partner-program.css' | asset_url | stylesheet_tag }}
 {%- style -%}{{ button_font | font_face: font_display: 'swap' }}{%- endstyle -%}
 
-<div class="iris-partner-program" data-iris-partner-program>
+<div class="iris-partner-program" data-iris-partner-program data-artist-launch-active="{{ artist_launch_active }}" data-artist-launch-expires="{{ artist_launch_expires }}">
   <section class="pp-hero" aria-labelledby="PartnerHeading-{{ section.id }}">
     <div class="pp-hero__media">
       {%- if section.settings.hero_video != blank -%}
@@ -41,7 +48,6 @@
           <a class="pp-button" href="#{{ apply_anchor }}">Start your edition</a>
           <a class="pp-text-link" href="#{{ process_anchor }}">See how it works <span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></a>
         </div>
-        <p class="pp-trust">No upfront production cost for public editions <span aria-hidden="true">·</span> You keep full rights to your art</p>
       </div>
     </div>
   </section>
@@ -123,21 +129,24 @@
               when 'Artist'
                 assign artwork_count = '4'
                 assign piece_count = '100'
-                assign setup_fee = '$0'
+                assign setup_fee = 250
+                if artist_launch_active
+                  assign setup_fee = 0
+                endif
                 assign share = '70%'
                 assign mystery = 'Yes'
                 assign extras = 'Edition page'
               when 'Studio'
                 assign artwork_count = '10'
                 assign piece_count = '1,000'
-                assign setup_fee = '$0'
+                assign setup_fee = 500
                 assign share = '75%'
                 assign mystery = 'Yes'
                 assign extras = 'Dedicated landing page'
               when 'Gallery'
                 assign artwork_count = '100'
                 assign piece_count = '10,000'
-                assign setup_fee = '$5,000'
+                assign setup_fee = 5000
                 assign share = '80%'
                 assign mystery = 'Yes'
                 assign extras = 'Branded microsite, custom packaging, PR support'
@@ -148,11 +157,14 @@
             <dl>
               <div><dt>Artworks</dt><dd>{{ artwork_count }}</dd></div>
               <div><dt>Pieces</dt><dd>{{ piece_count }}</dd></div>
-              <div><dt>Setup fee</dt><dd>{{ setup_fee }}</dd></div>
+              <div><dt>Setup fee</dt><dd data-setup-fee="{{ setup_fee }}">{% if package == 'Artist' and artist_launch_active %}<span class="pp-package__setup-price"><span class="visually-hidden">Normally </span><s>{{ 25000 | money_without_trailing_zeros }}</s><span class="visually-hidden">, now </span><span data-artist-launch-price>{{ 0 | money_without_trailing_zeros }}</span></span>{% else %}{{ setup_fee | times: 100 | money_without_trailing_zeros }}{% endif %}</dd></div>
               <div><dt>Your share of margin</dt><dd class="pp-package__share">{{ share }}</dd></div>
               <div><dt>Mystery reveal</dt><dd>{{ mystery }}</dd></div>
               <div class="pp-package__extras"><dt>Extras</dt><dd>{{ extras }}</dd></div>
             </dl>
+            {%- if package == 'Artist' and artist_launch_active -%}
+              <p class="pp-package__launch-note">Launch offer until <time datetime="{{ artist_launch_date }}">{{ artist_launch_date | date: '%b %d, %Y' }}</time></p>
+            {%- endif -%}
             <a class="pp-button pp-button--outline" href="#{{ apply_anchor }}" data-partner-edition="{{ package }}" data-partner-role="{{ package }}">Apply <span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></a>
           </article>
         {%- endfor -%}
@@ -188,7 +200,7 @@
           {%- endfor -%}
         </tbody>
       </table>
-      <div class="pp-fine-print"><p>Your earnings = (your price − production cost) × your share. Production cost follows the gold price. Gallery setup fee not included.</p><p>Examples assume {{ cost_cents | money_without_trailing_zeros }} production cost per piece and the full edition selling. All figures are in USD.</p></div>
+      <div class="pp-fine-print"><p>Your earnings = (your price − production cost) × your share. Production cost follows the gold price. Setup fees not included.</p><p>Examples assume {{ cost_cents | money_without_trailing_zeros }} production cost per piece and the full edition selling. All figures are in USD.</p></div>
     </div>
   </section>
 
@@ -210,7 +222,7 @@
     <div class="pp-container pp-bottom">
       <div class="pp-faq">
         <h2>Good questions</h2>
-        <details><summary>What does it cost me?<span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span></summary><p>Nothing upfront for Artist and Studio editions. Production cost comes out of each sale. Gallery editions have a one-time $5,000 setup fee.</p></details>
+        <details><summary>What does it cost me?<span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span></summary><p>{% if artist_launch_active %}A one-time setup fee: $500 for Studio, $5,000 for Gallery. Artist editions are free to set up during our launch offer (normally $250, until <time datetime="{{ artist_launch_date }}">{{ artist_launch_date | date: '%B %d, %Y' }}</time>).{% else %}A one-time setup fee: $250 for Artist, $500 for Studio, $5,000 for Gallery.{% endif %} Production cost is never paid upfront: it comes out of each sale.</p></details>
         <details><summary>How is the price set?<span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span></summary><p>You choose it, at or above our minimum (currently {{ minimum_cents | money_without_trailing_zeros }}, linked to the gold price). The higher your price, the more you earn per piece.</p></details>
         <details><summary>Do I keep the rights to my art?<span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span></summary><p>Yes. You keep full copyright. IRIS only gets a license to produce and sell your agreed edition.</p></details>
         <details><summary>How long until my edition is live?<span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span></summary><p>About 4 to 8 weeks. We send you a sample first, and full production starts once you approve it.</p></details>
