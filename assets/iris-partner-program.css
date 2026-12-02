@@ -191,7 +191,7 @@
   .pp-earnings, .pp-earnings tbody { display: block; }
   .pp-earnings thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
   .pp-earnings tr { display: block; margin-bottom: 24px; }
-  .pp-earnings tbody th { display: block; width: 100%; padding: 20px 0; font-size: 24px; }
+  .pp-earnings tbody th:first-child { display: block; width: 100%; padding: 20px 0; font-size: 24px; }
   .pp-earnings tbody th > span { display: inline; }
   .pp-earnings tbody td { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-size: 20px; }
   .pp-earnings td::before { content: attr(data-label); font-family: var(--font-body-family); font-size: 18px; color: var(--pp-muted); white-space: normal; }
