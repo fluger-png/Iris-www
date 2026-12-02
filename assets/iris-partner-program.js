@@ -30,6 +30,8 @@
       var image = card.querySelector('[data-partner-banner]');
       var fallback = image.dataset.fallbackSrc;
       function loadImage(url) {
+        image.loading = 'eager';
+        image.fetchPriority = 'low';
         image.onload = function () { image.hidden = false; };
         image.onerror = function () {
           if (url !== fallback) loadImage(fallback);
